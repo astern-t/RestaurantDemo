@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Vita – El Nido</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700;800&family=SF+Pro+Text:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        body {
+            font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .sf-pro-display {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-dark {
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .ios-shadow {
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ios-shadow-lg {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+        
+        .spring-bounce {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .spring-smooth {
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .gradient-mesh {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 8s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInScale {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-10px) rotate(1deg); }
+            66% { transform: translateY(-5px) rotate(-1deg); }
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { 
+                box-shadow: 0 0 20px rgba(255, 140, 66, 0.3),
+                           0 0 40px rgba(255, 140, 66, 0.1);
+            }
+            50% { 
+                box-shadow: 0 0 30px rgba(255, 140, 66, 0.5),
+                           0 0 60px rgba(255, 140, 66, 0.2);
+            }
+        }
+        
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        
+        .animate-slide-in-scale {
+            animation: slideInScale 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-pulse-glow {
+            animation: pulse-glow 3s ease-in-out infinite;
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        
+        .card-hover {
+            transform: translateY(0) scale(1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-ios {
+            background: linear-gradient(135deg, #FF8C42 0%, #FF6B35 100%);
+            border-radius: 25px;
+            padding: 16px 32px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            box-shadow: 0 8px 32px rgba(255, 140, 66, 0.3);
+        }
+        
+        .btn-ios:hover {
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 140, 66, 0.4);
+        }
+        
+        .btn-ios:active {
+            transform: translateY(0) scale(0.98);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, 
+                rgba(102, 126, 234, 0.9) 0%, 
+                rgba(118, 75, 162, 0.8) 50%, 
+                rgba(255, 140, 66, 0.9) 100%);
+        }
+        
+        .section-padding {
+            padding: 80px 0;
+        }
+        
+        @media (max-width: 768px) {
+            .section-padding {
+                padding: 60px 0;
+            }
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .menu-price {
+            background: linear-gradient(135deg, #FF8C42, #FF6B35);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ios-blue': '#007AFF',
+                        'ios-gray': '#F2F2F7',
+                        'ios-gray-2': '#E5E5EA',
+                        'ios-gray-3': '#C7C7CC',
+                        'sunset': '#FF8C42',
+                        'sunset-dark': '#FF6B35',
+                    },
+                    borderRadius: {
+                        'ios': '20px',
+                        'ios-lg': '28px',
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                        '88': '22rem',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white">
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 hero-bg">
+            <div class="absolute inset-0 opacity-30">
+                <svg class="w-full h-full" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+                    <!-- Floating geometric shapes -->
+                    <circle cx="200" cy="150" r="60" fill="rgba(255,255,255,0.1)" class="animate-float">
+                        <animate attributeName="cy" values="150;120;150" dur="8s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="1000" cy="200" r="40" fill="rgba(255,255,255,0.08)" class="animate-float">
+                        <animate attributeName="cy" values="200;170;200" dur="6s" repeatCount="indefinite"/>
+                    </circle>
+                    <rect x="100" y="400" width="80" height="80" rx="20" fill="rgba(255,255,255,0.06)" transform="rotate(45 140 440)">
+                        <animateTransform attributeName="transform" type="rotate" values="45 140 440;75 140 440;45 140 440" dur="10s" repeatCount="indefinite"/>
+                    </rect>
+                    <rect x="900" y="500" width="60" height="60" rx="15" fill="rgba(255,255,255,0.05)" transform="rotate(30 930 530)">
+                        <animateTransform attributeName="transform" type="rotate" values="30 930 530;60 930 530;30 930 530" dur="12s" repeatCount="indefinite"/>
+                    </rect>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Content -->
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <div class="glass rounded-ios-lg p-12 ios-shadow-lg">
+                <h1 class="sf-pro-display text-5xl md:text-7xl font-800 text-white mb-6 leading-tight animate-fade-in-up">
+                    Bella Vita
+                </h1>
+                <p class="sf-pro-display text-2xl md:text-3xl font-300 text-white/90 mb-3 animate-fade-in-up delay-200">
+                    El Nido
+                </p>
+                <p class="text-lg md:text-xl text-white/80 mb-12 font-400 animate-fade-in-up delay-300">
+                    Wood-fired pizzas & beachfront dining in paradise
+                </p>
+                <button onclick="scrollToContact()" class="btn-ios text-white font-600 text-lg animate-fade-in-up delay-500">
+                    Reserve Your Table
+                </button>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <div class="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
+                <div class="w-1 h-3 bg-white/60 rounded-full mt-2 animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-padding bg-ios-gray">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="sf-pro-display text-4xl md:text-5xl font-700 text-gray-900 mb-8 leading-tight">
+                        Authentic Italian
+                        <span class="text-gradient">Experience</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 leading-relaxed mb-8 font-400">
+                        An authentic Italian experience by the beach, perfect for travelers and locals alike. 
+                        Our wood-fired pizzas and fresh pasta are crafted with love, using traditional recipes 
+                        passed down through generations.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="glass-dark rounded-ios px-6 py-3">
+                            <span class="text-white font-600">🔥 Wood-fired</span>
+                        </div>
+                        <div class="glass-dark rounded-ios px-6 py-3">
+                            <span class="text-white font-600">🌊 Beachfront</span>
+                        </div>
+                        <div class="glass-dark rounded-ios px-6 py-3">
+                            <span class="text-white font-600">🇮🇹 Authentic</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-6 scroll-reveal">
+                    <div class="card-hover bg-white rounded-ios-lg ios-shadow p-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-sunset to-sunset-dark rounded-2xl flex items-center justify-center mb-4">
+                            <span class="text-2xl">🍕</span>
+                        </div>
+                        <h3 class="sf-pro-display font-600 text-gray-900 mb-2">Wood-fired Pizza</h3>
+                        <p class="text-gray-600 text-sm">Traditional Italian recipes</p>
+                    </div>
+                    
+                    <div class="card-hover bg-white rounded-ios-lg ios-shadow p-6 mt-8">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-4">
+                            <span class="text-2xl">🏖️</span>
+                        </div>
+                        <h3 class="sf-pro-display font-600 text-gray-900 mb-2">Beach Dining</h3>
+                        <p class="text-gray-600 text-sm">Stunning sunset views</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="section-padding bg-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="sf-pro-display text-4xl md:text-5xl font-700 text-gray-900 mb-4">
+                    Menu <span class="text-gradient">Highlights</span>
+                </h2>
+                <p class="text-xl text-gray-600 font-400">Crafted with passion, served with love</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Pizza Margherita -->
+                <div class="card-hover bg-white rounded-ios-lg ios-shadow overflow-hidden scroll-reveal delay-100">
+                    <div class="h-48 bg-gradient-to-br from-sunset to-sunset-dark relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/10"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                <span class="text-4xl animate-pulse">🍕</span>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <div class="glass rounded-full px-3 py-1">
+                                <span class="text-white text-sm font-600">Popular</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="sf-pro-display text-xl font-600 text-gray-900 mb-2">Pizza Margherita</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">Fresh mozzarella, basil, and our signature tomato sauce on wood-fired crust</p>
+                        <div class="flex items-center justify-between">
+                            <span class="menu-price text-2xl">₱450</span>
+                            <button class="bg-ios-gray-2 hover:bg-ios-gray-3 rounded-full px-4 py-2 spring-smooth">
+                                <span class="text-gray-700 font-600 text-sm">Add to Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Seafood Pasta -->
+                <div class="card-hover bg-white rounded-ios-lg ios-shadow overflow-hidden scroll-reveal delay-200">
+                    <div class="h-48 bg-gradient-to-br from-blue-500 to-blue-600 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/10"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                <span class="text-4xl animate-pulse">🍝</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="sf-pro-display text-xl font-600 text-gray-900 mb-2">Seafood Pasta</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">Fresh local seafood with al dente pasta in garlic white wine sauce</p>
+                        <div class="flex items-center justify-between">
+                            <span class="menu-price text-2xl">₱520</span>
+                            <button class="bg-ios-gray-2 hover:bg-ios-gray-3 rounded-full px-4 py-2 spring-smooth">
+                                <span class="text-gray-700 font-600 text-sm">Add to Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Sunset Cocktails -->
+                <div class="card-hover bg-white rounded-ios-lg ios-shadow overflow-hidden scroll-reveal delay-300">
+                    <div class="h-48 bg-gradient-to-br from-purple-500 to-pink-500 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/10"></div>
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+                                <span class="text-4xl animate-pulse">🍹</span>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 right-4">
+                            <div class="glass rounded-full px-3 py-1">
+                                <span class="text-white text-sm font-600">Signature</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="sf-pro-display text-xl font-600 text-gray-900 mb-2">Sunset Cocktails</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">Tropical cocktails crafted with premium spirits and fresh local fruits</p>
+                        <div class="flex items-center justify-between">
+                            <span class="menu-price text-2xl">₱280</span>
+                            <button class="bg-ios-gray-2 hover:bg-ios-gray-3 rounded-full px-4 py-2 spring-smooth">
+                                <span class="text-gray-700 font-600 text-sm">Add to Order</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="section-padding bg-ios-gray">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="sf-pro-display text-4xl md:text-5xl font-700 text-gray-900 mb-8 leading-tight">
+                        Find Us in
+                        <span class="text-gradient">Paradise</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 leading-relaxed mb-8">
+                        Located right on the beach in El Nido. Easy access for tourists and locals alike, 
+                        just steps away from crystal-clear waters and stunning limestone cliffs.
+                    </p>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-sunset to-sunset-dark rounded-2xl flex items-center justify-center">
+                                <span class="text-white text-lg">📍</span>
+                            </div>
+                            <div>
+                                <p class="font-600 text-gray-900">Beachfront Road</p>
+                                <p class="text-gray-600 text-sm">El Nido, Palawan</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center">
+                                <span class="text-white text-lg">🕐</span>
+                            </div>
+                            <div>
+                                <p class="font-600 text-gray-900">Daily 11:00 AM - 10:00 PM</p>
+                                <p class="text-gray-600 text-sm">Open every day</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center">
+                                <span class="text-white text-lg">📞</span>
+                            </div>
+                            <div>
+                                <p class="font-600 text-gray-900">+63 917 123 4567</p>
+                                <p class="text-gray-600 text-sm">Call for reservations</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="scroll-reveal">
+                    <div class="bg-white rounded-ios-lg ios-shadow-lg overflow-hidden">
+                        <div class="h-88 bg-gradient-to-br from-blue-400 via-blue-500 to-blue-600 relative">
+                            <div class="absolute inset-0 opacity-30">
+                                <svg class="w-full h-full" viewBox="0 0 400 300">
+                                    <!-- Stylized map elements -->
+                                    <path d="M50,150 Q100,120 150,150 Q200,180 250,150 Q300,120 350,150 L350,250 Q300,220 250,250 Q200,280 150,250 Q100,220 50,250 Z" fill="rgba(34,139,34,0.4)"/>
+                                    <path d="M80,180 Q120,160 160,180 Q200,200 240,180 Q280,160 320,180 L320,250 Q280,230 240,250 Q200,270 160,250 Q120,230 80,250 Z" fill="rgba(50,205,50,0.5)"/>
+                                    <path d="M0,200 Q100,180 200,200 T400,200 L400,300 L0,300 Z" fill="rgba(255,255,255,0.2)"/>
+                                </svg>
+                            </div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="glass rounded-ios p-6 text-center">
+                                    <div class="w-16 h-16 bg-sunset rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse-glow">
+                                        <span class="text-white text-2xl">📍</span>
+                                    </div>
+                                    <p class="text-white font-600">El Nido, Palawan</p>
+                                    <p class="text-white/80 text-sm">Paradise Found</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding bg-gray-900 text-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="scroll-reveal">
+                <h2 class="sf-pro-display text-4xl md:text-5xl font-700 mb-6">
+                    Ready to Dine?
+                </h2>
+                <p class="text-xl text-white/80 mb-12 font-400">
+                    Reserve your table for an unforgettable experience
+                </p>
+                
+                <div class="flex justify-center space-x-6 mb-12">
+                    <a href="#" class="w-14 h-14 glass rounded-2xl flex items-center justify-center spring-bounce hover:scale-110">
+                        <span class="text-xl">📘</span>
+                    </a>
+                    <a href="#" class="w-14 h-14 glass rounded-2xl flex items-center justify-center spring-bounce hover:scale-110">
+                        <span class="text-xl">📷</span>
+                    </a>
+                    <a href="#" class="w-14 h-14 glass rounded-2xl flex items-center justify-center spring-bounce hover:scale-110">
+                        <span class="text-xl">🐦</span>
+                    </a>
+                    <a href="mailto:hello@bellavita-elnido.com" class="w-14 h-14 glass rounded-2xl flex items-center justify-center spring-bounce hover:scale-110">
+                        <span class="text-xl">✉️</span>
+                    </a>
+                </div>
+                
+                <button onclick="showReservationAlert()" class="btn-ios text-white font-600 text-lg">
+                    Book Your Table Now
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="sf-pro-display text-2xl font-600 mb-2">Bella Vita – El Nido</p>
+            <p class="text-white/60">© 2024 All rights reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // Reservation alert with iOS style
+        function showReservationAlert() {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = 'fixed inset-0 bg-black/50 flex items-center justify-center z-50 px-6';
+            alertDiv.innerHTML = `
+                <div class="bg-white rounded-ios-lg p-8 max-w-sm w-full ios-shadow-lg animate-slide-in-scale">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-sunset to-sunset-dark rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-white text-2xl">🍽️</span>
+                        </div>
+                        <h3 class="sf-pro-display text-xl font-600 text-gray-900 mb-2">Reserve Your Table</h3>
+                        <p class="text-gray-600 mb-6">Call us at +63 917 123 4567 to make a reservation</p>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="btn-ios text-white w-full">
+                            Got it
+                        </button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(alertDiv);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', () => {
+            // Observe scroll reveal elements
+            const scrollElements = document.querySelectorAll('.scroll-reveal');
+            scrollElements.forEach(el => observer.observe(el));
+            
+            // Add parallax effect to hero
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                const hero = document.querySelector('section');
+                const rate = scrolled * -0.2;
+                
+                if (hero && scrolled < window.innerHeight) {
+                    hero.style.transform = `translateY(${rate}px)`;
+                }
+            });
+            
+            // Add floating animation to cards on load
+            setTimeout(() => {
+                const cards = document.querySelectorAll('.card-hover');
+                cards.forEach((card, index) => {
+                    setTimeout(() => {
+                        card.style.animationDelay = `${index * 0.1}s`;
+                        card.classList.add('animate-float');
+                    }, index * 100);
+                });
+            }, 1000);
+        });
+
+        // Add touch feedback for mobile
+        document.addEventListener('touchstart', (e) => {
+            if (e.target.closest('.btn-ios, .card-hover')) {
+                e.target.closest('.btn-ios, .card-hover').style.transform = 'scale(0.95)';
+            }
+        });
+
+        document.addEventListener('touchend', (e) => {
+            if (e.target.closest('.btn-ios, .card-hover')) {
+                setTimeout(() => {
+                    e.target.closest('.btn-ios, .card-hover').style.transform = '';
+                }, 100);
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97003cbaa4837a00',t:'MTc1NTM0MDAyNi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
